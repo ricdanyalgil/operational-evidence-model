@@ -18,3 +18,17 @@ ex:bad2 a oem:DerivedRecord ;
     oem:capturedAt "2026-12-17T10:02:00Z"^^xsd:dateTime ;
     oem:receivedAt "2026-12-17T10:01:00Z"^^xsd:dateTime ;
     oem:payloadDigest "sha256:fd61a03af4f77d870fc21e05e7e80678095c92d808cfb3b5c279ee04c74aca13" .
+
+# Phi2: an AI inference claims "corroborated" from a single signed-at-capture input.
+ex:raw a oem:CapturedRecord ;
+    oem:capturedBy ex:cam09 ; oem:signatureValid true ;
+    oem:capturedAt "2026-12-17T10:05:00Z"^^xsd:dateTime ;
+    oem:receivedAt "2026-12-17T10:05:01Z"^^xsd:dateTime ;
+    oem:payloadDigest "sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08" ;
+    oem:assertedTrust oem:SignedAtCapture .
+ex:amplified a oem:DerivedRecord ;
+    oem:capturedBy ex:cam09 ; oem:producedBy ex:model ; oem:derivedFrom ex:raw ;
+    oem:capturedAt "2026-12-17T10:05:02Z"^^xsd:dateTime ;
+    oem:receivedAt "2026-12-17T10:05:02Z"^^xsd:dateTime ;
+    oem:payloadDigest "sha256:fd61a03af4f77d870fc21e05e7e80678095c92d808cfb3b5c279ee04c74aca13" ;
+    oem:assertedTrust oem:Corroborated .
