@@ -1,0 +1,107 @@
+@prefix oem:  <https://github.com/ricdanyalgil/operational-evidence-model/ontology/oem#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# SHACL shapes for the conditions that can be checked on one record at the edge:
+# Phi1 (provenance completeness), Phi3 (temporal consistency) and Phi4 (device attestation).
+# Phi2 needs the whole provenance graph and is decided at the evidence gateway by the
+# QoI/DoC rules (Task 2.2), not here. Version 0.1, draft.
+#
+# Every violation carries sh:name with the condition it belongs to, so a report can be
+# turned directly into the rule applications of kappa.
+
+oem:shapes sh:declare [
+    sh:prefix "oem" ;
+    sh:namespace "https://github.com/ricdanyalgil/operational-evidence-model/ontology/oem#"^^xsd:anyURI
+] , [
+    sh:prefix "xsd" ;
+    sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI
+] .
+
+# ---------------------------------------------------------------- Phi1
+
+oem:Phi1RecordShape a sh:NodeShape ;
+    sh:targetClass oem:Record , oem:CapturedRecord , oem:DerivedRecord ;
+    rdfs:comment "Phi1: every record names its source, its capture time and its payload digest."@en ;
+    sh:property [
+        sh:path oem:capturedBy ; sh:name "phi1" ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:message "Phi1: record does not name exactly one source"@en
+    ] , [
+        sh:path oem:capturedAt ; sh:name "phi1" ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+        sh:message "Phi1: record has no valid capture time"@en
+    ] , [
+        sh:path oem:payloadDigest ; sh:name "phi1" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:pattern "^sha256:[0-9a-f]{64}$" ;
+        sh:message "Phi1: payload digest missing or not sha256:<64 hex>"@en
+    ] .
+
+oem:Phi1DerivedShape a sh:NodeShape ;
+    sh:targetClass oem:DerivedRecord ;
+    rdfs:comment "Phi1: a derived record names its inputs and the transformation that produced it."@en ;
+    sh:property [
+        sh:path oem:derivedFrom ; sh:name "phi1" ;
+        sh:minCount 1 ;
+        sh:message "Phi1: derived record names no input"@en
+    ] , [
+        sh:path oem:producedBy ; sh:name "phi1" ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:class oem:Transformation ;
+        sh:message "Phi1: derived record names no transformation"@en
+    ] .
+
+# ---------------------------------------------------------------- Phi3
+
+oem:Phi3TemporalShape a sh:NodeShape ;
+    sh:targetClass oem:Record , oem:CapturedRecord , oem:DerivedRecord ;
+    rdfs:comment "Phi3: capture time is not later than reception plus 5 s of clock skew, and inputs precede their outputs."@en ;
+    sh:sparql [
+        sh:message "Phi3: captured after reception (beyond 5 s skew)"@en ;
+        sh:prefixes oem:shapes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this oem:capturedAt ?c ; oem:receivedAt ?r .
+                FILTER (?c > ?r + "PT5S"^^xsd:dayTimeDuration)
+            }"""
+    ] , [
+        sh:message "Phi3: derived record is older than one of its inputs"@en ;
+        sh:prefixes oem:shapes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this oem:derivedFrom ?in ; oem:capturedAt ?c .
+                ?in oem:capturedAt ?ci .
+                FILTER (?c < ?ci)
+            }"""
+    ] .
+
+# ---------------------------------------------------------------- Phi4
+
+oem:Phi4AttestationShape a sh:NodeShape ;
+    sh:targetClass oem:CapturedRecord ;
+    rdfs:comment "Phi4: signed at capture by an attested device that was in calibration at capture time."@en ;
+    sh:property [
+        sh:path oem:signatureValid ; sh:name "phi4" ;
+        sh:minCount 1 ; sh:hasValue true ;
+        sh:message "Phi4: no valid capture signature"@en
+    ] , [
+        sh:path oem:capturedBy ; sh:name "phi4" ;
+        sh:class oem:Device ;
+        sh:message "Phi4: source is not a device"@en
+    ] , [
+        sh:path ( oem:capturedBy oem:attested ) ; sh:name "phi4" ;
+        sh:minCount 1 ; sh:hasValue true ;
+        sh:message "Phi4: device attestation absent or failed"@en
+    ] ;
+    sh:sparql [
+        sh:message "Phi4: device calibration expired or unknown at capture time"@en ;
+        sh:prefixes oem:shapes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this oem:capturedAt ?c ; oem:capturedBy ?d .
+                OPTIONAL { ?d oem:calibratedUntil ?u }
+                FILTER (!BOUND(?u) || ?u < ?c)
+            }"""
+    ] .

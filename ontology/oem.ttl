@@ -1,0 +1,170 @@
+@prefix oem:  <https://github.com/ricdanyalgil/operational-evidence-model/ontology/oem#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# OEM ontology, version 0.1 (draft for Task 2).
+# Scope: the provenance part of OEM = <S, P, R, tau, Phi, kappa>, aligned with PROV-O
+# and kept inside the OWL 2 RL profile (no existential restrictions on superclasses,
+# no disjunction), so that it can be reasoned over with rule engines.
+# tau and Phi2 are NOT decided here: they are rules over this graph (QoI/DoC logic
+# programming, Task 2.2). Phi1, Phi3 and Phi4 are checked by the SHACL shapes in shapes.ttl.
+
+<https://github.com/ricdanyalgil/operational-evidence-model/ontology/oem>
+    a owl:Ontology ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <http://www.w3.org/ns/prov-o#> ;
+    dct:title "Operational Evidence Model (OEM) ontology"@en ;
+    dct:creator "Ricardo Danyalgil Junior" ;
+    dct:contributor "José Manuel Machado" , "José Luís Reis" ;
+    dct:publisher "University of Minho, ALGORITMI Research Centre / LASI" ;
+    dct:license <https://creativecommons.org/licenses/by-nc/4.0/> ;
+    rdfs:comment "Records captured or derived in cyber-physical systems, their sources and transformations, and the justification (kappa) of each record's evidential status."@en .
+
+# ---------------------------------------------------------------- S: sources
+
+oem:Source a owl:Class ;
+    rdfs:subClassOf prov:Agent ;
+    rdfs:label "Source (S)"@en ;
+    rdfs:comment "Anything that originates records: a sensor, a device, an operator."@en .
+
+oem:Device a owl:Class ;
+    rdfs:subClassOf oem:Source ;
+    rdfs:label "Device"@en ;
+    rdfs:comment "A physical sensing device whose attestation and calibration can be checked (Phi4)."@en .
+
+oem:Operator a owl:Class ;
+    rdfs:subClassOf oem:Source ;
+    rdfs:label "Operator"@en .
+
+# ---------------------------------------------------------------- R: records
+
+oem:Record a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Record (R)"@en .
+
+oem:CapturedRecord a owl:Class ;
+    rdfs:subClassOf oem:Record ;
+    rdfs:label "Captured record"@en ;
+    rdfs:comment "A record produced directly by a source at capture time."@en .
+
+oem:DerivedRecord a owl:Class ;
+    rdfs:subClassOf oem:Record ;
+    rdfs:label "Derived record"@en ;
+    rdfs:comment "A record produced from other records by a transformation (aggregation, fusion, an AI model). Subject to Phi2."@en .
+
+# ---------------------------------------------------------------- P: provenance activities
+
+oem:Capture a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Capture"@en .
+
+oem:Transformation a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Transformation"@en .
+
+oem:AIInference a owl:Class ;
+    rdfs:subClassOf oem:Transformation ;
+    rdfs:label "AI inference"@en ;
+    rdfs:comment "A transformation performed by a machine-learning model. Its output never inherits more trust than its inputs (Phi2)."@en .
+
+# ---------------------------------------------------------------- tau, Phi, kappa vocabularies
+
+oem:TrustLevel a owl:Class ;
+    rdfs:label "Trust level (tau)"@en ;
+    rdfs:comment "Ordinal trust. Order is given by oem:rank; arithmetic on ranks has no meaning."@en .
+
+oem:Unverified       a oem:TrustLevel , owl:NamedIndividual ; oem:rank 0 ; rdfs:label "unverified"@en .
+oem:SignedAtCapture  a oem:TrustLevel , owl:NamedIndividual ; oem:rank 1 ; rdfs:label "signed at capture"@en .
+oem:DeviceAttested   a oem:TrustLevel , owl:NamedIndividual ; oem:rank 2 ; rdfs:label "calibrated-device attested"@en .
+oem:Corroborated     a oem:TrustLevel , owl:NamedIndividual ; oem:rank 3 ; rdfs:label "corroborated by independent sources"@en .
+
+oem:EvidentialStatus a owl:Class ;
+    rdfs:label "Evidential status"@en .
+oem:Evidence a oem:EvidentialStatus , owl:NamedIndividual ; rdfs:label "evidence"@en .
+oem:Flagged  a oem:EvidentialStatus , owl:NamedIndividual ;
+    rdfs:label "flagged"@en ;
+    rdfs:comment "Kept and traceable, but does not count as evidence."@en .
+
+oem:Condition a owl:Class ;
+    rdfs:label "Condition (Phi)"@en .
+oem:Phi1 a oem:Condition , owl:NamedIndividual ; rdfs:label "Phi1 provenance completeness"@en .
+oem:Phi2 a oem:Condition , owl:NamedIndividual ; rdfs:label "Phi2 no trust amplification"@en .
+oem:Phi3 a oem:Condition , owl:NamedIndividual ; rdfs:label "Phi3 temporal consistency"@en .
+oem:Phi4 a oem:Condition , owl:NamedIndividual ; rdfs:label "Phi4 device attestation"@en .
+
+oem:Justification a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Justification (kappa)"@en ;
+    rdfs:comment "Issued by the evidence gateway for one record: its status, its trust level and every rule applied."@en .
+
+oem:RuleApplication a owl:Class ;
+    rdfs:label "Rule application"@en ;
+    rdfs:comment "One condition applied to one record, with its outcome and reason."@en .
+
+# ---------------------------------------------------------------- object properties
+
+oem:capturedBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf prov:wasAttributedTo ;
+    rdfs:domain oem:Record ; rdfs:range oem:Source .
+
+oem:producedBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf prov:wasGeneratedBy ;
+    rdfs:domain oem:Record ; rdfs:range prov:Activity .
+
+oem:derivedFrom a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:domain oem:DerivedRecord ; rdfs:range oem:Record .
+
+oem:corroboratedBy a owl:ObjectProperty ;
+    rdfs:domain oem:Record ; rdfs:range oem:Record ;
+    rdfs:comment "Only a record from an independent source counts towards oem:Corroborated."@en .
+
+oem:justifies a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:domain oem:Justification ; rdfs:range oem:Record .
+
+oem:hasStatus a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain oem:Justification ; rdfs:range oem:EvidentialStatus .
+
+oem:hasTrustLevel a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain oem:Justification ; rdfs:range oem:TrustLevel .
+
+oem:appliedRule a owl:ObjectProperty ;
+    rdfs:domain oem:Justification ; rdfs:range oem:RuleApplication .
+
+oem:condition a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain oem:RuleApplication ; rdfs:range oem:Condition .
+
+# ---------------------------------------------------------------- data properties
+
+oem:capturedAt a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain oem:Record ; rdfs:range xsd:dateTime .
+
+oem:receivedAt a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain oem:Record ; rdfs:range xsd:dateTime .
+
+oem:payloadDigest a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain oem:Record ; rdfs:range xsd:string ;
+    rdfs:comment "Digest of the payload, as 'sha256:' followed by 64 lowercase hex digits."@en .
+
+oem:signatureValid a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain oem:Record ; rdfs:range xsd:boolean .
+
+oem:attested a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain oem:Device ; rdfs:range xsd:boolean .
+
+oem:calibratedUntil a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain oem:Device ; rdfs:range xsd:dateTime .
+
+oem:rank a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain oem:TrustLevel ; rdfs:range xsd:nonNegativeInteger .
+
+oem:passed a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain oem:RuleApplication ; rdfs:range xsd:boolean .
+
+oem:reason a owl:DatatypeProperty ;
+    rdfs:domain oem:RuleApplication ; rdfs:range xsd:string .
