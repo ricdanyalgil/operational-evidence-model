@@ -15,7 +15,7 @@
 
 <https://github.com/ricdanyalgil/operational-evidence-model/ontology/oem>
     a owl:Ontology ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionInfo "0.2.0" ;
     owl:imports <http://www.w3.org/ns/prov-o#> ;
     dct:title "Operational Evidence Model (OEM) ontology"@en ;
     dct:creator "Ricardo Danyalgil Junior" ;
@@ -159,6 +159,11 @@ oem:attested a owl:DatatypeProperty , owl:FunctionalProperty ;
 
 oem:calibratedUntil a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:domain oem:Device ; rdfs:range xsd:dateTime .
+
+oem:assertedTrust a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "asserted trust"@en ;
+    rdfs:comment "Trust level a producer claims for a record. Phi2 checks the claim against the record's inputs; the gateway's own derivation is given by the Justification."@en ;
+    rdfs:domain oem:Record ; rdfs:range oem:TrustLevel .
 
 oem:rank a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:domain oem:TrustLevel ; rdfs:range xsd:nonNegativeInteger .

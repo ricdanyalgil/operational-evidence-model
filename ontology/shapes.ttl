@@ -7,7 +7,8 @@
 # SHACL shapes for the conditions that can be checked on one record at the edge:
 # Phi1 (provenance completeness), Phi3 (temporal consistency) and Phi4 (device attestation).
 # Phi2 needs the whole provenance graph and is decided at the evidence gateway by the
-# QoI/DoC rules (Task 2.2), not here. Version 0.1, draft.
+# QoI/DoC rules (src/oem/qoi.py). oem:Phi2BaselineShape below is the SHACL-SPARQL
+# baseline the work plan keeps for comparison and as a fallback. Version 0.2, draft.
 #
 # Every violation carries sh:name with the condition it belongs to, so a report can be
 # turned directly into the rule applications of kappa.
@@ -103,5 +104,21 @@ oem:Phi4AttestationShape a sh:NodeShape ;
                 $this oem:capturedAt ?c ; oem:capturedBy ?d .
                 OPTIONAL { ?d oem:calibratedUntil ?u }
                 FILTER (!BOUND(?u) || ?u < ?c)
+            }"""
+    ] .
+
+# ---------------------------------------------------------------- Phi2 (baseline)
+
+oem:Phi2BaselineShape a sh:NodeShape ;
+    sh:targetClass oem:DerivedRecord ;
+    rdfs:comment "Phi2 baseline (SHACL-SPARQL): a derived record may not claim more trust than any of its inputs. The reference decision is the QoI/DoC rule engine; this shape is kept for comparison (H3) and as a fallback."@en ;
+    sh:sparql [
+        sh:message "Phi2: derived record claims more trust than one of its inputs"@en ;
+        sh:prefixes oem:shapes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this oem:assertedTrust/oem:rank ?r ; oem:derivedFrom ?in .
+                ?in oem:assertedTrust/oem:rank ?ri .
+                FILTER (?r > ?ri)
             }"""
     ] .
