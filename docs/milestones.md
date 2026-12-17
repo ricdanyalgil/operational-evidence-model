@@ -13,18 +13,25 @@ Calendar: University of Minho academic years; enrolment 2025/26; no curricular c
 | Work plan v3 sent to supervisors | 13 Oct 2026 | ✅ done | QoI/DoC logic programming approved as the rule formalism |
 | Reference verification of v3 (59 entries) | Oct 2026 | ✅ done | No fabricated references; 18 corrections listed for v4 |
 | Public repository and research ledger | Oct 2026 | ✅ done | This repository |
-| Work plan v4 (corrections P1–P3) | Nov 2026 | ⏳ next | H3 restated as edge verdict; τ scale fixed; nearest competitor cited |
-| Work plan defence | to schedule | ⏳ | |
-| Systematic review protocol | Dec 2026 | ⏳ | Priority: precedents for Φ2 (trust propagation in provenance) |
-| Systematic review complete | Feb 2027 | ⏳ | |
+| Work plan v4 (corrections P1–P3) | Nov 2026 | ✅ done | H3 restated as edge verdict; τ scale fixed; nearest competitor cited |
+| Prototypes for Humanity 2026, Dubai | 18–21 Nov 2026 | ✅ done | Presented for the University of Minho; the only Portuguese project selected |
+| Erasmus+ MIND PhD25 mobility | 10 Dec 2026 | ✅ selected | University of Padua, SPRITZ group (Prof. Mauro Conti), 1 Feb – 30 Jul 2027, remote |
+| **Work plan v5 defended (thesis planning exam)** | **11 Dec 2026** | ✅ **approved, highest grade** | Braga, Department of Informatics |
+| Application for admission to thesis (EEUM) | Dec 2026 | ✅ submitted | Signed and sent to the supervisor |
+| Ethics submission to CEICSH | 2027 | ⏳ next | Needed before the in vivo phase (T3) |
+| Erasmus+ mobility arrangement | Dec 2026 | ✅ agreed | Work with the SPRITZ group carried out remotely; joint work already started |
+| Systematic review protocol | Jan 2027 | ⏳ | Priority: precedents for Φ2 (trust propagation in provenance) |
+| Systematic review submitted (J1), requirements report approved → **M1** | Feb 2027 | ⏳ | See docs/publications.md |
 
 ## T2 — Formal specification and reference architecture (Oct 2026 – Sep 2027)
 
 | Milestone | Target | Status |
 |---|---|---|
 | Executable sketch of τ, Φ and κ, signed ledger (v0.1) | Oct 2026 | ✅ done |
-| OEM ontology v1 (OWL 2 RL + PROV-O) | Q1 2027 | ⏳ |
-| Φ1, Φ3, Φ4 as SHACL shapes | Q2 2027 | ⏳ |
+| OEM ontology v0.1 and SHACL shapes for Φ1, Φ3, Φ4, with tests (v0.2) | Dec 2026 | ✅ draft |
+| Doctoral-symposium paper P0 | Feb–Mar 2027 | ✍️ drafting |
+| OEM ontology v1 (OWL 2 RL + PROV-O), reviewed with supervisors | Q1 2027 | ⏳ |
+| Φ1, Φ3, Φ4 SHACL shapes v1 | Q2 2027 | ⏳ |
 | τ and Φ2 in extended logic programming with QoI/DoC | Q2 2027 | ⏳ |
 | Benchmark QoI/DoC rules vs SHACL-SPARQL encoding | Q3 2027 | ⏳ |
 | Evidence gateway prototype, H3 latency budget | Sep 2027 | ⏳ |
@@ -48,4 +55,4 @@ Calendar: University of Minho academic years; enrolment 2025/26; no curricular c
 
 ## Dissemination
 
-Four journal articles (J1–J4) and two conference papers (C1–C2) are planned across T1–T4. Each is added here, and to the ledger, when submitted, with its DOI when published.
+Four journal articles (J1–J4), two conference papers (C1–C2) and an early doctoral-symposium paper (P0), one per phase at least. Venues, dates and the 15-day working cadence are in [publications.md](publications.md). Each paper is added to the ledger when submitted, and again with its DOI when published.
