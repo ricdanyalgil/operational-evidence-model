@@ -1,7 +1,7 @@
 {
   "ledger": "research.jsonl",
-  "size": 13,
-  "head_seq": 12,
-  "head_hash": "e02dde3be186882acebacb20aa97a8dd5463c4965b8f763282830a22db43a6e1",
-  "merkle_root": "ed9d65b4bd49ead3bfcaceff9ff84c9ac06819ba2225f04cc3b3d5f51e2abedd"
+  "size": 16,
+  "head_seq": 15,
+  "head_hash": "fe428a37d41db8d9fa97b3d3f2dbf7e1964c2cb7089b8ecb822ab9fe8344329c",
+  "merkle_root": "49e0a167485884f11e7af4b22059681f1e55dc6b488e1f3d6e176030d308bf56"
 }
