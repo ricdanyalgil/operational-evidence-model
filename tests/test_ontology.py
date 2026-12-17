@@ -1,4 +1,4 @@
-"""The OEM ontology and its SHACL shapes (Phi1, Phi3, Phi4) on worked examples."""
+"""The OEM ontology and its SHACL shapes (Phi1, Phi3, Phi4 and the Phi2 baseline) on worked examples."""
 
 import re
 import unittest
@@ -35,7 +35,7 @@ class OntologyTest(unittest.TestCase):
         ok, messages = _check("invalid.ttl")
         self.assertFalse(ok)
         fired = {m.split(":")[0] for m in messages}
-        self.assertEqual(fired, {"Phi1", "Phi3", "Phi4"})
+        self.assertEqual(fired, {"Phi1", "Phi2", "Phi3", "Phi4"})
 
     def test_ontology_parses_and_declares_four_trust_levels(self):
         g = Graph().parse(ROOT / "oem.ttl")
