@@ -69,7 +69,7 @@ The plan runs from March 2026 to September 2029, with tasks that overlap so that
 | # | Task | Period | Main outputs | Status |
 |---|---|---|---|---|
 | **T1** | Delimitation, systematic mapping and work plan | Mar 2026 – Feb 2027 | Systematic review (focus: precedents for Φ2 and trust propagation in provenance), research gap, approved work plan | 🟢 work plan approved · review under way |
-| **T2** | Formal specification of the OEM and reference architecture | Oct 2026 – Sep 2027 | OEM in OWL 2 RL + PROV-O, Φ1/Φ3/Φ4 as SHACL shapes, τ and Φ2 in QoI/DoC logic programming, benchmark against SHACL-SPARQL | 🟡 ontology v0.1 and SHACL shapes in place |
+| **T2** | Formal specification of the OEM and reference architecture | Oct 2026 – Sep 2027 | OEM in OWL 2 RL + PROV-O, Φ1/Φ3/Φ4 as SHACL shapes, τ and Φ2 in QoI/DoC logic programming, benchmark against SHACL-SPARQL | 🟡 ontology, SHACL shapes, QoI/DoC sketch and first Φ2 benchmark in place |
 | **T3** | In-vivo validation in a living lab (≥ 12 months) | Oct 2027 – Sep 2028 | Deployment on a cyber-physical security tower with the industrial partner; H1–H4 tested on operational data | ⚪ planned |
 | **T4** | Generalisation, thesis and defence | Oct 2028 – Sep 2029 | Second domain, thesis, public defence | ⚪ planned |
 
@@ -85,7 +85,8 @@ Checkpoints inside the tasks:
 - [x] Application for admission to thesis submitted (EEUM, Dec 2026)
 - [ ] Systematic review protocol registered
 - [ ] Doctoral-symposium paper P0 submitted
-- [ ] τ and Φ2 as QoI/DoC rules; benchmark against SHACL-SPARQL
+- [x] τ and Φ2 as QoI/DoC rules (executable sketch, v0.3) and first benchmark against SHACL-SPARQL
+- [ ] τ and Φ2 as an extended logic program, reviewed with the supervisors
 - [ ] Evidence gateway prototype meeting the H3 latency budget
 - [ ] Living-lab deployment begins
 
@@ -118,7 +119,8 @@ git clone https://github.com/ricdanyalgil/operational-evidence-model.git && cd o
 pip install -e .
 oem demo                                  # write three records, tamper with them, watch verification fail
 pip install -e .[ontology]                # adds rdflib and pySHACL for the ontology tests
-python -m unittest discover -s tests -v   # 22 tests: ledger, OEM conditions, ontology and SHACL shapes
+python -m unittest discover -s tests -v   # 31 tests: ledger, OEM conditions, QoI/DoC, ontology and SHACL shapes
+python bench/phi2_bench.py --sizes 50 200   # Φ2: rule engine vs SHACL-SPARQL baseline
 ```
 
 `oem demo` shows the two halves of the integrity story: an edited record fails at that record, and a deleted last record passes the chain alone but fails against a checkpoint.
@@ -146,7 +148,8 @@ Integrity: FAILED. (with checkpoint)
 | `src/oem/cli.py` | `oem keygen · append · verify · checkpoint · demo` |
 | `ledger/` | The research ledger of this doctorate, its trusted keys and checkpoints |
 | `docs/` | Model, milestones, related work |
-| `ontology/` | OEM ontology v0.1 (OWL 2 RL + PROV-O), SHACL shapes for Φ1/Φ3/Φ4, worked examples |
+| `ontology/` | OEM ontology (OWL 2 RL + PROV-O), SHACL shapes for Φ1/Φ3/Φ4 and the Φ2 baseline, worked examples |
+| `bench/` | Φ2 benchmark: QoI/DoC rule engine vs SHACL-SPARQL, with dated results |
 | `docs/publications.md` | Publication plan per phase: P0, J1–J4, C1–C2, venues and dates |
 
 ## Research team
@@ -176,7 +179,7 @@ See [CITATION.cff](CITATION.cff), or:
   author  = {Danyalgil Junior, Ricardo and Machado, José Manuel and Reis, José Luís},
   title   = {{OEM}: Operational Evidence Model},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.3.0},
   note    = {Doctoral research, University of Minho}
 }
 ```
