@@ -1,0 +1,29 @@
+@prefix oem: <https://github.com/ricdanyalgil/operational-evidence-model/ontology/oem#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:  <https://example.org/kule/> .
+
+# A camera on the security tower captures a frame; a fusion model derives an intrusion alert.
+ex:cam01   a oem:Device ; oem:attested true ; oem:calibratedUntil "2027-03-01T00:00:00Z"^^xsd:dateTime .
+ex:lidar02 a oem:Device ; oem:attested true ; oem:calibratedUntil "2027-03-01T00:00:00Z"^^xsd:dateTime .
+ex:gateway a oem:Source .
+ex:fusion  a oem:AIInference .
+
+ex:r1 a oem:CapturedRecord ;
+    oem:capturedBy ex:cam01 ; oem:signatureValid true ;
+    oem:capturedAt "2026-12-17T10:00:00Z"^^xsd:dateTime ;
+    oem:receivedAt "2026-12-17T10:00:01Z"^^xsd:dateTime ;
+    oem:payloadDigest "sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08" ;
+    oem:corroboratedBy ex:r2 .
+
+ex:r2 a oem:CapturedRecord ;
+    oem:capturedBy ex:lidar02 ; oem:signatureValid true ;
+    oem:capturedAt "2026-12-17T10:00:00Z"^^xsd:dateTime ;
+    oem:receivedAt "2026-12-17T10:00:02Z"^^xsd:dateTime ;
+    oem:payloadDigest "sha256:60303ae22b998861bce3b28f33eec1be758a213c86c93c076dbe9f558c11c752" .
+
+ex:alert a oem:DerivedRecord ;
+    oem:capturedBy ex:gateway ; oem:producedBy ex:fusion ;
+    oem:derivedFrom ex:r1 , ex:r2 ;
+    oem:capturedAt "2026-12-17T10:00:03Z"^^xsd:dateTime ;
+    oem:receivedAt "2026-12-17T10:00:03Z"^^xsd:dateTime ;
+    oem:payloadDigest "sha256:fd61a03af4f77d870fc21e05e7e80678095c92d808cfb3b5c279ee04c74aca13" .

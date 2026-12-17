@@ -1,0 +1,20 @@
+@prefix oem: <https://github.com/ricdanyalgil/operational-evidence-model/ontology/oem#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:  <https://example.org/kule/> .
+
+# One violation per condition, so the test can check each shape fires.
+ex:cam09 a oem:Device ; oem:attested false ; oem:calibratedUntil "2026-01-01T00:00:00Z"^^xsd:dateTime .
+ex:model a oem:AIInference .
+
+# Phi1: no digest.  Phi4: unattested device, expired calibration, no valid signature.
+ex:bad1 a oem:CapturedRecord ;
+    oem:capturedBy ex:cam09 ; oem:signatureValid false ;
+    oem:capturedAt "2026-12-17T10:00:00Z"^^xsd:dateTime ;
+    oem:receivedAt "2026-12-17T10:00:01Z"^^xsd:dateTime .
+
+# Phi3: captured a minute after it was received.  Phi1: derived record with no transformation.
+ex:bad2 a oem:DerivedRecord ;
+    oem:capturedBy ex:cam09 ; oem:derivedFrom ex:bad1 ;
+    oem:capturedAt "2026-12-17T10:02:00Z"^^xsd:dateTime ;
+    oem:receivedAt "2026-12-17T10:01:00Z"^^xsd:dateTime ;
+    oem:payloadDigest "sha256:fd61a03af4f77d870fc21e05e7e80678095c92d808cfb3b5c279ee04c74aca13" .
