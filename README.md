@@ -14,9 +14,11 @@ OEM is the doctoral research that works on the step before the anchor: deciding,
 [![Licence: PolyForm Noncommercial](https://img.shields.io/badge/code-PolyForm%20Noncommercial-blue?style=flat-square)](LICENSE)
 [![Docs: CC BY-NC 4.0](https://img.shields.io/badge/docs-CC%20BY--NC%204.0-lightgrey?style=flat-square)](LICENSE-docs)
 [![Commercial use: licence required](https://img.shields.io/badge/commercial%20use-licence%20required-red?style=flat-square)](COMMERCIAL.md)
-[![Status](https://img.shields.io/badge/status-year%201%20of%204-orange?style=flat-square)](#milestones)
+[![Status](https://img.shields.io/badge/status-phase%202%20·%20plan%20approved-brightgreen?style=flat-square)](#milestones)
 
-Doctoral programme in Informatics (PDInf) · University of Minho · ALGORITMI Research Centre / LASI
+**Thesis:** *An Operational Evidence Model for Cyber-Physical Information Systems: Enabling Transparency and Auditability in Distributed Ecosystems through Artificial Intelligence and Blockchain*
+
+Doctoral Programme in Informatics (PDInf) · University of Minho · ALGORITMI Research Centre / LASI
 
 ---
 
@@ -58,7 +60,7 @@ The formalism under development combines OWL 2 RL and PROV-O for the provenance 
 
 > How can operational data from cyber-physical systems be validated and justified *before* it is anchored, so that the resulting records are admissible as evidence and contestable by third parties, without relying on learned trust scores alone?
 
-The work follows Design Science Research (Peffers et al.) with the FEDS evaluation framework, in four DSR cycles. The hypotheses (H1–H5) cover traceability completeness, detection of invalid records against baselines, latency of the edge verdict (target: p95 below 500 ms from capture to edge verdict, with ledger confirmation reported separately), contestability through κ, and generalisation beyond the first domain. The full statements, metrics and baselines are in the doctoral work plan.
+The work follows Design Science Research (Peffers et al.) with the FEDS evaluation framework, in four DSR cycles. The OEM is compared with four baselines (B1 edge pipeline without semantic structuring, B2 AI with post-hoc explanation only, B3 blockchain logging without pre-anchoring validation, B4 consensus-based oracle validation). The hypotheses (H1–H5) cover traceability completeness, detection of invalid records against baselines, latency of the edge verdict (target: p95 below 500 ms from capture to edge verdict, with ledger confirmation reported separately), contestability through κ, and generalisation beyond the first domain. The full statements, metrics and baselines are in the doctoral work plan.
 
 ## Milestones
 
@@ -66,8 +68,8 @@ The plan runs from March 2026 to September 2029, with tasks that overlap so that
 
 | # | Task | Period | Main outputs | Status |
 |---|---|---|---|---|
-| **T1** | Delimitation, systematic mapping and work plan | Mar 2026 – Feb 2027 | Systematic review (focus: precedents for Φ2 and trust propagation in provenance), research gap, approved work plan | 🟡 in progress |
-| **T2** | Formal specification of the OEM and reference architecture | Oct 2026 – Sep 2027 | OEM in OWL 2 RL + PROV-O, Φ1/Φ3/Φ4 as SHACL shapes, τ and Φ2 in QoI/DoC logic programming, benchmark against SHACL-SPARQL | 🟡 started (this repository) |
+| **T1** | Delimitation, systematic mapping and work plan | Mar 2026 – Feb 2027 | Systematic review (focus: precedents for Φ2 and trust propagation in provenance), research gap, approved work plan | 🟢 work plan approved · review under way |
+| **T2** | Formal specification of the OEM and reference architecture | Oct 2026 – Sep 2027 | OEM in OWL 2 RL + PROV-O, Φ1/Φ3/Φ4 as SHACL shapes, τ and Φ2 in QoI/DoC logic programming, benchmark against SHACL-SPARQL | 🟡 ontology v0.1 and SHACL shapes in place |
 | **T3** | In-vivo validation in a living lab (≥ 12 months) | Oct 2027 – Sep 2028 | Deployment on a cyber-physical security tower with the industrial partner; H1–H4 tested on operational data | ⚪ planned |
 | **T4** | Generalisation, thesis and defence | Oct 2028 – Sep 2029 | Second domain, thesis, public defence | ⚪ planned |
 
@@ -75,13 +77,25 @@ Checkpoints inside the tasks:
 
 - [x] Work plan v3 reviewed by the supervisors; QoI/DoC adopted as the rule formalism (Oct 2026)
 - [x] Public repository and signed research ledger opened (Oct 2026)
-- [ ] Work plan v4 with the verification corrections, and its defence
+- [x] Work plan v4 with the verification corrections (Nov 2026)
+- [x] Presented at Prototypes for Humanity 2026, Dubai, for the University of Minho (Nov 2026)
+- [x] Selected for Erasmus+ MIND PhD25: mobility to the SPRITZ group, University of Padova (Dec 2026)
+- [x] **Work plan defended and approved with the highest grade, Braga, 11 Dec 2026**
+- [x] OEM ontology v0.1 (OWL 2 RL + PROV-O) and SHACL shapes for Φ1, Φ3, Φ4, with tests (Dec 2026)
+- [x] Application for admission to thesis submitted (EEUM, Dec 2026)
 - [ ] Systematic review protocol registered
-- [ ] OEM ontology v1 (OWL 2 RL + PROV-O) published in `ontology/`
-- [ ] SHACL shapes for Φ1, Φ3, Φ4 and the QoI/DoC rules for τ and Φ2
+- [ ] Doctoral-symposium paper P0 submitted
+- [ ] τ and Φ2 as QoI/DoC rules; benchmark against SHACL-SPARQL
 - [ ] Evidence gateway prototype meeting the H3 latency budget
 - [ ] Living-lab deployment begins
-- [ ] Dissemination: four journal articles and two conference papers planned
+
+### Phase 2 (from December 2026)
+
+With the plan approved, the work moves from planning to building and publishing. Three things run in parallel:
+
+1. **Formalising the model (T2).** The ontology and the edge conditions are now machine-checkable (`ontology/`); next come τ and Φ2 as QoI/DoC rules.
+2. **Closing the systematic review (T1 → J1).** Focus on precedents for Φ2.
+3. **Publishing at every phase.** Four journal articles, two conference papers and an early doctoral-symposium paper, with a working session every 15 days. See [docs/publications.md](docs/publications.md).
 
 The detailed and dated list lives in [docs/milestones.md](docs/milestones.md). Every change of status is also written to the research ledger below.
 
@@ -103,7 +117,8 @@ Python 3.10 or newer.
 git clone https://github.com/ricdanyalgil/operational-evidence-model.git && cd operational-evidence-model
 pip install -e .
 oem demo                                  # write three records, tamper with them, watch verification fail
-python -m unittest discover -s tests -v   # 19 tests: ledger integrity and the OEM conditions
+pip install -e .[ontology]                # adds rdflib and pySHACL for the ontology tests
+python -m unittest discover -s tests -v   # 22 tests: ledger, OEM conditions, ontology and SHACL shapes
 ```
 
 `oem demo` shows the two halves of the integrity story: an edited record fails at that record, and a deleted last record passes the chain alone but fails against a checkpoint.
@@ -131,7 +146,8 @@ Integrity: FAILED. (with checkpoint)
 | `src/oem/cli.py` | `oem keygen · append · verify · checkpoint · demo` |
 | `ledger/` | The research ledger of this doctorate, its trusted keys and checkpoints |
 | `docs/` | Model, milestones, related work |
-| `ontology/` | OWL / PROV-O / SHACL artefacts (from T2) |
+| `ontology/` | OEM ontology v0.1 (OWL 2 RL + PROV-O), SHACL shapes for Φ1/Φ3/Φ4, worked examples |
+| `docs/publications.md` | Publication plan per phase: P0, J1–J4, C1–C2, venues and dates |
 
 ## Research team
 
@@ -139,8 +155,9 @@ Integrity: FAILED. (with checkpoint)
 |---|---|---|
 | Doctoral candidate | **Ricardo Danyalgil Junior** | University of Minho · ALGORITMI / LASI |
 | Supervisor | **Prof. José Manuel Machado** | University of Minho · ALGORITMI |
-| Co-supervisor | **Prof. José Luís Reis** | University of Minho · ALGORITMI |
+| Co-supervisor | **Prof. José Luís Reis** | University of Maia · LIACC |
 | Industrial partner (living lab) | **Danyalgil & Danyalgil, Lda.** | Fundão, Portugal |
+| Erasmus+ host (MIND PhD25), 1 Feb – 30 Jul 2027, remote | **SPRITZ Security and Privacy Research Group, Prof. Mauro Conti** | University of Padua, Department of Mathematics |
 
 The in-vivo validation builds on a cyber-physical security tower covered by patent PT 119572 A.
 
@@ -159,7 +176,7 @@ See [CITATION.cff](CITATION.cff), or:
   author  = {Danyalgil Junior, Ricardo and Machado, José Manuel and Reis, José Luís},
   title   = {{OEM}: Operational Evidence Model},
   year    = {2026},
-  version = {0.1.0},
+  version = {0.2.0},
   note    = {Doctoral research, University of Minho}
 }
 ```
@@ -178,4 +195,4 @@ Nothing in this repository grants rights over patent PT 119572 A beyond what the
 
 ## Resumo em português
 
-O **OEM (Operational Evidence Model)** é o trabalho de doutoramento de Ricardo Danyalgil Junior no Programa Doutoral em Informática da Universidade do Minho (Centro ALGORITMI / LASI), orientado pelos Professores José Manuel Machado e José Luís Reis. A ancoragem em blockchain prova que um registo não foi alterado depois de escrito, mas não prova que era verdadeiro quando foi captado. O OEM trata do passo anterior: atribui a cada registo operacional um estatuto (evidência ou não), um nível ordinal de confiança τ e uma justificação κ auditável, e impede que transformações, incluindo modelos de IA, aumentem a confiança dos dados que recebem (regra Φ2). A metodologia é Design Science Research, em quatro ciclos (T1 a T4, de março de 2026 a setembro de 2029), com validação in vivo num living lab com a Danyalgil & Danyalgil, Lda. O código é aberto para consulta e uso não comercial (investigação, ensino, uso pessoal e instituições sem fins lucrativos); o uso comercial exige uma licença paga, com royalties (ver COMMERCIAL.md). O repositório regista os marcos da investigação num ledger assinado e verificável, aplicando à própria tese a rastreabilidade que ela estuda.
+O **OEM (Operational Evidence Model)** é o trabalho de doutoramento de Ricardo Danyalgil Junior no Programa Doutoral em Informática da Universidade do Minho (Centro ALGORITMI / LASI), orientado pelos Professores José Manuel Machado (Universidade do Minho) e José Luís Reis (Universidade da Maia, LIACC), com o título *An Operational Evidence Model for Cyber-Physical Information Systems*. A ancoragem em blockchain prova que um registo não foi alterado depois de escrito, mas não prova que era verdadeiro quando foi captado. O OEM trata do passo anterior: atribui a cada registo operacional um estatuto (evidência ou não), um nível ordinal de confiança τ e uma justificação κ auditável, e impede que transformações, incluindo modelos de IA, aumentem a confiança dos dados que recebem (regra Φ2). A metodologia é Design Science Research, em quatro ciclos (T1 a T4, de março de 2026 a setembro de 2029), com validação in vivo num living lab com a Danyalgil & Danyalgil, Lda. O Plano de Trabalhos foi defendido e aprovado com nota máxima a 11 de dezembro de 2026, e a investigação entra agora na Fase 2: formalização do modelo, revisão sistemática e publicação de um artigo em cada fase, incluindo uma mobilidade Erasmus+ no grupo SPRITZ da Universidade de Pádua, de 1 de fevereiro a 30 de julho de 2027, feita em regime remoto. Os alvos de publicação são apenas revistas Q1 e congressos ICORE A*/A. O código é aberto para consulta e uso não comercial (investigação, ensino, uso pessoal e instituições sem fins lucrativos); o uso comercial exige uma licença paga, com royalties (ver COMMERCIAL.md). O repositório regista os marcos da investigação num ledger assinado e verificável, aplicando à própria tese a rastreabilidade que ela estuda.

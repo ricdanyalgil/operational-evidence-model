@@ -1,9 +1,19 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "OEM: Operational Evidence Model"
+preferred-citation:
+  type: thesis
+  title: "An Operational Evidence Model for Cyber-Physical Information Systems: Enabling Transparency and Auditability in Distributed Ecosystems through Artificial Intelligence and Blockchain"
+  authors:
+    - family-names: Danyalgil Junior
+      given-names: Ricardo
+  institution:
+    name: University of Minho
+  year: 2029
+  notes: "Doctoral thesis in preparation"
 type: software
-version: 0.1.0
-date-released: 2026-10-27
+version: 0.2.0
+date-released: 2026-12-17
 license: PolyForm-Noncommercial-1.0.0
 abstract: >-
   Doctoral research at the University of Minho on validating and justifying
@@ -27,4 +37,4 @@ authors:
     affiliation: "University of Minho, ALGORITMI Research Centre"
   - family-names: Reis
     given-names: José Luís
-    affiliation: "University of Minho, ALGORITMI Research Centre"
+    affiliation: "University of Maia, LIACC"
