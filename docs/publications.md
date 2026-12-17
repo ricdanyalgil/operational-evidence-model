@@ -51,4 +51,6 @@ Nineteen top-tier submissions in total (9 in 2027, 7 in 2028, 3 in 2029), so tha
 | **J6** | Multi-sensor fusion with trust propagation | *Information Fusion* (Q1) | Mar 2029 | Φ2 applied to camera, LiDAR and radio fusion |
 | **J7** | Security and dependability of the OEM (journal version) | *IEEE TDSC* (Q1) | May 2029 | Consolidates X1 and C3 with substantial new material |
 
+An early peer-reviewed entry point: **DF1**, a 2-page Doctoral Forum paper at DSN 2027 (ICORE A, Berlin, IEEE Xplore supplemental volume), drafted 17 Dec 2026; the 2026 deadline was 23 March, so the 2027 one is expected around March.
+
 Thesis awards to aim for: CAiSE PhD Award and SWSA Distinguished Dissertation Award.

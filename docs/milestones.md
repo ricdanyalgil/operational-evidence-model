@@ -20,7 +20,7 @@ Calendar: University of Minho academic years; enrolment 2025/26; no curricular c
 | Application for admission to thesis (EEUM) | Dec 2026 | ✅ submitted | Signed and sent to the supervisor |
 | Ethics submission to CEICSH | 2027 | ⏳ next | Needed before the in vivo phase (T3) |
 | Erasmus+ mobility arrangement | Dec 2026 | ✅ agreed | Work with the SPRITZ group carried out remotely; joint work already started |
-| Systematic review protocol | Jan 2027 | ⏳ | Priority: precedents for Φ2 (trust propagation in provenance) |
+| Systematic review protocol (PRISMA 2020) | Dec 2026 | ✅ draft | Written 17 Dec 2026; awaiting supervisors' approval, then OSF registration. Φ2 precedents found (docs/related-work.md) |
 | Systematic review submitted (J1), requirements report approved → **M1** | Feb 2027 | ⏳ | See docs/publications.md |
 
 ## T2 — Formal specification and reference architecture (Oct 2026 – Sep 2027)
@@ -29,11 +29,12 @@ Calendar: University of Minho academic years; enrolment 2025/26; no curricular c
 |---|---|---|
 | Executable sketch of τ, Φ and κ, signed ledger (v0.1) | Oct 2026 | ✅ done |
 | OEM ontology v0.1 and SHACL shapes for Φ1, Φ3, Φ4, with tests (v0.2) | Dec 2026 | ✅ draft |
-| Doctoral-symposium paper P0 | Feb–Mar 2027 | ✍️ drafting |
+| Doctoral-symposium paper P0 (CAiSE 2027 DC) | Mar 2027 | ✍️ drafting |
+| Doctoral Forum paper DF1 (DSN 2027, IEEE Xplore) | ~Mar 2027 | ✍️ 2-page draft, Dec 2026 |
 | OEM ontology v1 (OWL 2 RL + PROV-O), reviewed with supervisors | Q1 2027 | ⏳ |
 | Φ1, Φ3, Φ4 SHACL shapes v1 | Q2 2027 | ⏳ |
-| τ and Φ2 in extended logic programming with QoI/DoC | Q2 2027 | ⏳ |
-| Benchmark QoI/DoC rules vs SHACL-SPARQL encoding | Q3 2027 | ⏳ |
+| τ and Φ2 in extended logic programming with QoI/DoC | Q2 2027 | 🟡 executable sketch in `src/oem/qoi.py` (v0.3, Dec 2026); logic program next |
+| Benchmark QoI/DoC rules vs SHACL-SPARQL encoding | Q3 2027 | 🟡 first synthetic run (`bench/`, Dec 2026): full agreement; baseline 0.7–11 s vs < 1 ms |
 | Evidence gateway prototype, H3 latency budget | Sep 2027 | ⏳ |
 
 ## T3 — In-vivo validation, living lab ≥ 12 months (Oct 2027 – Sep 2028)
